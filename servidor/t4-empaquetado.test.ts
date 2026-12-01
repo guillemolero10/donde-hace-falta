@@ -52,7 +52,17 @@ describe("T4 api/agente.js", () => {
         `
 import { Readable } from "node:stream";
 const llamadasModelo = [];
+const redis = new Map(); // Upstash Redis simulado (API REST /pipeline): tope global de preguntas con IA (1-dic)
 globalThis.fetch = async (url, init) => {
+  if (String(url).endsWith("/pipeline")) {
+    const r = JSON.parse(init.body).map(([o, k]) => {
+      if (o === "EXPIRE") return { result: 1 };
+      const v = (redis.get(k) ?? 0) + (o === "INCR" ? 1 : -1);
+      redis.set(k, v);
+      return { result: v };
+    });
+    return new Response(JSON.stringify(r), { status: 200 });
+  }
   const b = JSON.parse(init.body);
   llamadasModelo.push({ url: String(url), auth: init.headers.Authorization });
   const hayTool = b.messages.some((m) => m.role === "tool");
@@ -64,6 +74,8 @@ globalThis.fetch = async (url, init) => {
 };
 process.env.AGENTE_ACTIVO = "1";
 process.env.BASETEN_API_KEY = "clave-falsa";
+process.env.KV_REST_API_URL = "https://falso-redis.upstash.io";
+process.env.KV_REST_API_TOKEN = "token-falso";
 const { default: handler } = await import("./api/agente.js");
 async function pedir({ metodo = "POST", cuerpo, flujo = false, cabeceras: extra = {} }) {
   const cabeceras = { "content-type": "application/json", ...extra };
@@ -81,6 +93,14 @@ r = await pedir({ cuerpo: pet("¿Dónde pondrías una residencia en el sur?", { 
 salida.d2030 = { status: r.status, cuerpo: JSON.parse(r.cuerpo) };
 r = await pedir({ cuerpo: pet("dónde pondrías un dea", { servicio: "dea", radio_m: 500 }), cabeceras: { "x-forwarded-for": "8.8.8.10" } });
 salida.dea = { status: r.status, cuerpo: JSON.parse(r.cuerpo) };
+process.env.AGENTE_LIMITE_GLOBAL_DIA = "3"; // ya van 3 con IA hoy: la 4.ª, sin IA
+r = await pedir({ cuerpo: pet("dónde pondrías un dea", { servicio: "dea", radio_m: 500 }), cabeceras: { "x-forwarded-for": "8.8.8.11" } });
+salida.cuarta = { status: r.status, cuerpo: JSON.parse(r.cuerpo) };
+delete process.env.AGENTE_LIMITE_GLOBAL_DIA;
+delete process.env.KV_REST_API_URL; // sin Redis: cerrado
+r = await pedir({ cuerpo: pet("dónde pondrías un dea", { servicio: "dea", radio_m: 500 }), cabeceras: { "x-forwarded-for": "8.8.8.12" } });
+salida.sinRedis = { status: r.status, cuerpo: JSON.parse(r.cuerpo) };
+salida.llamadasAntesDeCortar = llamadasModelo.length;
 r = await pedir({ metodo: "GET", cuerpo: "", flujo: true }); salida.get = { status: r.status };
 r = await pedir({ cuerpo: "{no json" }); salida.malo = { status: r.status, cuerpo: r.cuerpo };
 r = await pedir({ cuerpo: "x".repeat(500_000), flujo: true }); salida.enorme = { status: r.status };
@@ -90,7 +110,7 @@ salida.auth = [...new Set(llamadasModelo.map((l) => l.auth))];
 console.log(JSON.stringify(salida));
 `,
       );
-      const out = execFileSync("node", ["correr.mjs"], { cwd: tmp, encoding: "utf-8", env: { ...process.env, AGENTE_ACTIVO: "", BASETEN_API_KEY: "" }, timeout: 60_000 });
+      const out = execFileSync("node", ["correr.mjs"], { cwd: tmp, encoding: "utf-8", env: { ...process.env, AGENTE_ACTIVO: "", BASETEN_API_KEY: "", KV_REST_API_URL: "", KV_REST_API_TOKEN: "", UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "", AGENTE_LIMITE_GLOBAL_DIA: "" }, timeout: 60_000 });
       const s = JSON.parse(out.trim().split("\n").at(-1)!);
       expect(s.hoy.status).toBe(200);
       expect(s.hoy.cabeceras["content-type"]).toMatch(/application\/json/);
@@ -103,6 +123,9 @@ console.log(JSON.stringify(salida));
       expect(s.d2030.cuerpo.texto).toMatch(/2030/); // el aviso de proyección
       expect(s.dea.status).toBe(200);
       expect(s.dea.cuerpo.modo).toBe("ia");
+      expect(s.cuarta).toEqual({ status: 503, cuerpo: { error: "agente_no_disponible", motivo: "presupuesto" } });
+      expect(s.sinRedis).toEqual({ status: 503, cuerpo: { error: "agente_no_disponible", motivo: "presupuesto" } });
+      expect(s.llamadasAntesDeCortar).toBe(6); // 3 preguntas × 2 llamadas: la 4.ª y la de sin Redis no llegan al modelo
       expect(s.get.status).toBe(405);
       expect(s.malo.status).toBe(400);
       expect(s.enorme.status).toBe(400);

@@ -24,6 +24,15 @@ Archivos: `servidor/agente.ts` (lógica), `proveedor.ts` (cliente del modelo), `
    Elección del proveedor: sin `AGENTE_PROVEEDOR`, Meta si hay `META_API_KEY` y, si no, Baseten si hay `BASETEN_API_KEY`; `AGENTE_PROVEEDOR=meta|baseten` fuerza uno (si falta su clave, no se pasa al otro). Opcionales de Meta: `META_MODEL` (por defecto `muse-spark-1.3`) y `META_API_BASE_URL` (por defecto `https://api.meta.ai/v1`). Opcionales de Baseten: `BASETEN_API_KEY`, `BASETEN_MODEL` (por defecto `meta-models/muse-spark-open`; comprobar en Baseten que el id sigue existiendo), `BASETEN_BASE_URL` (por defecto `https://inference.baseten.co/v1`; solo para pruebas con un servidor falso) y `AGENTE_LIMITE_IP_DIA` (por defecto 3 preguntas con IA por visitante y día: el agente está en beta y la web lo dice; **entero >= 1**: `0` o un valor no válido NO apaga el límite, vuelve a 3 y el arranque lo avisa en el log; para la demo del 26 conviene subirlo solo ese día, p. ej. a 150).
 3. Al publicar (solo con su visto bueno): las mismas variables en Vercel → Settings → Environment Variables (Production). Sin ellas, el agente responde 503 y la web funciona en modo sin IA.
 
+## Tope global de preguntas con IA (1-dic-2026)
+
+Después de la final, la web queda abierta al público con un tope de **5 preguntas con IA al día entre todos los visitantes** (`AGENTE_LIMITE_GLOBAL_DIA`, 5 por defecto; 0 = nadie). Pasado el tope, `/api/agente` responde 503 `presupuesto` y la web responde por reglas, con los mismos datos y sin coste.
+
+- El contador está en **Upstash Redis** (`servidor/cupo-global.ts`), no en memoria: lo comparten todas las instancias de Vercel y no vuelve a 0 tras un arranque en frío. Por cada pregunta, una petición REST (`/pipeline`: `INCR` + `EXPIRE` de 2 días) a la clave `donde-hace-falta:agente:ia:<día de Madrid>`, con `fetch` y sin dependencias.
+- **Falla cerrado:** sin `KV_REST_API_URL` + `KV_REST_API_TOKEN` (o `UPSTASH_REDIS_REST_URL` + `_TOKEN`), con Redis caído, lento (> 3 s) o con una respuesta rara, no hay IA.
+- Si el proveedor falla sin haber cobrado ninguna llamada, se devuelve el hueco (`DECR`); si ya se pagó una llamada, no (como el límite por visitante, R2-I1). Al rechazar una pregunta por tope, se deshace su `INCR`, así el contador no pasa de N.
+- Se aplica después del límite por visitante y del tope en dólares, que siguen igual. `npm run evaluar` no lo usa (tiene su propio tope por pasada, `--max-usd`).
+
 ## Cómo probarlo
 - **`npm run dev`** (el más simple): con la clave (`META_API_KEY` o `BASETEN_API_KEY`) y `AGENTE_ACTIVO=1` en `.env.local`, Vite monta `/api/agente` (arranca diciendo «agente de IA: activo»). Sin esas variables, `/api` no existe y la web usa el modo sin IA, como antes. Pregunta en el panel del agente; la consola de Vite muestra una línea por pregunta (herramientas, tokens, coste y ms; nunca el texto).
 - **`vercel dev`** (opcional, prueba la función empaquetada tal como irá a producción; necesita la CLI de Vercel y enlazar el proyecto, que es una acción de cuenta: no se ha hecho).

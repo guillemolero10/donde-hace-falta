@@ -39,7 +39,7 @@ export async function main(argv: string[]): Promise<number> {
     const t0 = Date.now();
     const salida = await manejarAgente(
       { metodo: "POST", cuerpo: JSON.stringify({ mensajes: p.mensajes, contexto: p.contexto }), ip: `evaluacion-${p.id}` },
-      { env: { ...env, AGENTE_LIMITE_IP_DIA: "50" }, cargador, presupuesto, registrar: (l) => lineas.push(l) },
+      { env: { ...env, AGENTE_LIMITE_IP_DIA: "50" }, cargador, presupuesto, cupoGlobal: null, registrar: (l) => lineas.push(l) },
     );
     const ms = Date.now() - t0;
     const linea = lineas[lineas.length - 1] ?? {};

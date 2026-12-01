@@ -21,7 +21,8 @@ import { esServicioId, SERVICIOS } from "../src/lib/donde/servicios";
 import type { Accion, ContextoAgente, MensajeAgente, PasoAgente, PeticionAgente, RespuestaAgente } from "../src/lib/donde/tipos";
 import type { Cargador } from "./datos";
 import { PROMPT_VERSION, promptAgente } from "./prompts/agente-v4";
-import { ErrorPresupuesto, limiteIpDia, proximoReinicio, topeDiarioUsd, type Presupuesto } from "./presupuesto";
+import { limiteGlobalDia, type CupoGlobal } from "./cupo-global";
+import { diaMadrid, ErrorPresupuesto, limiteIpDia, proximoReinicio, topeDiarioUsd, type Presupuesto } from "./presupuesto";
 import { ErrorProveedor, ErrorTiempo, llamarModelo, proveedorDesdeEntorno, type HerramientaModelo, type MensajeModelo } from "./proveedor";
 import { numerosPermitidos, paraElModelo, validarTexto } from "./validador";
 import { vistaParaModelo } from "./vista-modelo";
@@ -48,6 +49,11 @@ export interface Dependencias {
   env: Env;
   cargador: Cargador;
   presupuesto: Presupuesto;
+  /**
+   * Tope GLOBAL de preguntas con IA al día entre todos los visitantes (Upstash Redis, `cupo-global.ts`). En producción siempre hay
+   * uno (`vercel.ts`), y sin Redis falla cerrado. `null` = sin tope global: SOLO para los tests y `npm run evaluar`.
+   */
+  cupoGlobal: CupoGlobal | null;
   /** El `fetch` hacia el proveedor (se simula en los tests). */
   fetch?: typeof fetch;
   ahora?: () => number;
@@ -220,7 +226,23 @@ export async function manejarAgente(entrada: EntradaHttp, deps: Dependencias): P
   const limite = limiteIpDia(deps.env);
   const cupo = deps.presupuesto.consumirPregunta(entrada.ip, limite);
   if (!cupo) return { status: 429, cuerpo: { error: "limite", reinicio: proximoReinicio(ahora()), limite } };
-  const devolverCupo = () => deps.presupuesto.devolverPregunta(entrada.ip);
+  // ---- tope global del día (todas las instancias): sin cupo, o sin poder contarlo, no hay IA
+  const dia = diaMadrid(ahora());
+  // Lo que se le enseña al visitante: el menor entre su cupo y lo que queda del tope global (R20)
+  let restantes = cupo.restantes;
+  if (deps.cupoGlobal) {
+    const global = await deps.cupoGlobal.consumir(dia, limiteGlobalDia(deps.env));
+    if (global.ok) restantes = Math.min(restantes, Math.max(0, global.limite - global.usadas));
+    if (!global.ok) {
+      deps.presupuesto.devolverPregunta(entrada.ip); // no ha preguntado a la IA: no le cuenta como pregunta
+      registrar({ evento: "agente_cupo_global", motivo: global.motivo, ms: ahora() - inicio });
+      return NO_DISPONIBLE("presupuesto");
+    }
+  }
+  const devolverCupo = async () => {
+    deps.presupuesto.devolverPregunta(entrada.ip);
+    if (deps.cupoGlobal) await deps.cupoGlobal.devolver(dia);
+  };
 
   const gasto = { entrada: 0, salida: 0, razonamiento: 0, costeUsd: 0, llamadas: 0 };
   const llamadasHerramienta: string[] = [];
@@ -339,7 +361,7 @@ export async function manejarAgente(entrada: EntradaHttp, deps: Dependencias): P
         acciones: deduplicar(salidasOk.flatMap((r) => r.acciones)),
         pasos: salidasOk.map((r): PasoAgente => r.paso),
         modo: "ia",
-        restantes: cupo.restantes,
+        restantes,
         limite,
       };
     } else {
@@ -354,14 +376,14 @@ export async function manejarAgente(entrada: EntradaHttp, deps: Dependencias): P
           acciones: deduplicar(salidasOk.flatMap((r) => r.acciones)),
           pasos: salidasOk.map((r): PasoAgente => r.paso),
           modo: "reglas",
-          restantes: cupo.restantes,
+          restantes,
           limite,
           ...(descartado ? { motivo: "revisada" as const } : {}),
         };
       } else {
         // Sin resultados que redactar: el intérprete por reglas responde a la pregunta entera, con el mismo motor.
         const r = await responderSinIA(peticion, entorno);
-        respuesta = { ...r, modo: "reglas", restantes: cupo.restantes, limite }; // sin «revisada»: el texto es 100 % de reglas (R9)
+        respuesta = { ...r, modo: "reglas", restantes, limite }; // sin «revisada»: el texto es 100 % de reglas (R9)
       }
     }
     registrar({
@@ -382,7 +404,7 @@ export async function manejarAgente(entrada: EntradaHttp, deps: Dependencias): P
   } catch (e) {
     // El cupo solo se devuelve si no se ha pagado ninguna llamada al modelo (R2-I1): si no, forzar errores tras una llamada
     // pagada permitiría preguntar sin límite y vaciar el tope del día.
-    if (gasto.llamadas === 0) devolverCupo();
+    if (gasto.llamadas === 0) await devolverCupo(); // también el hueco del tope global
     let salida: SalidaHttp;
     let tipo: string;
     if (e instanceof ErrorPresupuesto) {

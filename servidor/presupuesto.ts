@@ -4,7 +4,7 @@
 // base de datos (Prisma) compartida por todas las instancias; aquí no hay base de datos, así que el contador es por instancia de la
 // función. LIMITACIÓN DECLARADA: con varias instancias en caliente, o tras un arranque en frío, el contador vuelve a cero y el gasto
 // real puede superar el tope por un factor pequeño. El freno de fondo son los créditos prepagados del proveedor (Meta o Baseten) y
-// el tope de gasto de su panel. Si hiciera falta un contador global: Upstash Redis (Vercel Marketplace).
+// el tope de gasto de su panel. El tope GLOBAL de preguntas con IA al día (todas las instancias) está en `cupo-global.ts` (Upstash Redis).
 //
 // Sin DOM ni `import.meta.env`.
 import { createHash } from "node:crypto";

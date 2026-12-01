@@ -32,7 +32,7 @@ const cargador = crearCargadorNode(process.cwd(), import.meta.url);
 const ENV = { AGENTE_ACTIVO: "1", BASETEN_API_KEY: "clave-falsa-t4" };
 function montar(extra: Partial<Dependencias> = {}): Dependencias & { lineas: Record<string, unknown>[] } {
   const lineas: Record<string, unknown>[] = [];
-  return { env: ENV, cargador, presupuesto: crearPresupuesto(), registrar: (l) => lineas.push(l), espera: async () => {}, ...extra, lineas };
+  return { env: ENV, cargador, presupuesto: crearPresupuesto(), cupoGlobal: null, registrar: (l) => lineas.push(l), espera: async () => {}, ...extra, lineas };
 }
 const pet = (t: string, contexto: Partial<PeticionAgente["contexto"]> = {}, antes: PeticionAgente["mensajes"] = []): PeticionAgente => ({
   mensajes: [...antes, { rol: "usuario", texto: t }],

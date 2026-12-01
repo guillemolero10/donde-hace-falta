@@ -67,7 +67,7 @@ const ENV = { AGENTE_ACTIVO: "1", BASETEN_API_KEY: "clave-de-prueba-no-real" };
 
 function montar(extra: Partial<Dependencias> & { presupuesto?: Presupuesto } = {}): Dependencias & { lineas: Record<string, unknown>[] } {
   const lineas: Record<string, unknown>[] = [];
-  return { env: ENV, cargador, presupuesto: crearPresupuesto(), registrar: (l) => lineas.push(l), espera: async () => {}, ...extra, lineas };
+  return { env: ENV, cargador, presupuesto: crearPresupuesto(), cupoGlobal: null, registrar: (l) => lineas.push(l), espera: async () => {}, ...extra, lineas };
 }
 
 const peticion = (t: string, contexto: Partial<PeticionAgente["contexto"]> = {}, antes: PeticionAgente["mensajes"] = []): PeticionAgente => ({

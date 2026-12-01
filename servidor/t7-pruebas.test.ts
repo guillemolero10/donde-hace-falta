@@ -67,7 +67,7 @@ describe("T7: selección de proveedor y clave", () => {
     it(`AGENTE_ACTIVO=${JSON.stringify(activo)}`, async () => {
       const e = escenario([1000, 1000], (n) => (n === 0 ? herramienta("ranking_deficit", { servicio: "farmacia" }) : texto("Hola.")));
       const env = { META_API_KEY: CLAVE_META, ...(activo === undefined ? {} : { AGENTE_ACTIVO: activo }) };
-      const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "1.1.1.1" }, { env, cargador, presupuesto: crearPresupuesto(), fetch: e.fetch, ahora: e.ahora, registrar: () => {} });
+      const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "1.1.1.1" }, { env, cargador, presupuesto: crearPresupuesto(), cupoGlobal: null, fetch: e.fetch, ahora: e.ahora, registrar: () => {} });
       const activa = activo?.trim() === "1";
       expect(r.status === 503).toBe(!activa);
       if (!activa) expect(e.llamadas).toHaveLength(0);
@@ -78,7 +78,7 @@ describe("T7: selección de proveedor y clave", () => {
     const e = escenario([1000], () => texto("Solo puedo ayudarte con servicios públicos de la Comunidad de Madrid"));
     const lineas: Record<string, unknown>[] = [];
     const presupuesto = crearPresupuesto();
-    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "1.1.1.1" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META }, cargador, presupuesto, fetch: e.fetch, ahora: e.ahora, registrar: (l) => lineas.push(l) });
+    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "1.1.1.1" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META }, cargador, presupuesto, cupoGlobal: null, fetch: e.fetch, ahora: e.ahora, registrar: (l) => lineas.push(l) });
     expect(r.status).toBe(200);
     expect(e.llamadas[0]!.url).toBe("https://api.meta.ai/v1/chat/completions");
     expect(e.llamadas[0]!.auth).toBe(`Bearer ${CLAVE_META}`);
@@ -92,7 +92,7 @@ describe("T7: selección de proveedor y clave", () => {
     const f = (async () => {
       throw new Error(`fallo conectando con Authorization: Bearer ${CLAVE_META}`);
     }) as unknown as typeof fetch;
-    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "2.2.2.2" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META }, cargador, presupuesto: crearPresupuesto(), fetch: f, registrar: (l) => lineas.push(l), espera: async () => {} });
+    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "2.2.2.2" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META }, cargador, presupuesto: crearPresupuesto(), cupoGlobal: null, fetch: f, registrar: (l) => lineas.push(l), espera: async () => {} });
     expect(r.status).toBe(503);
     expect(JSON.stringify([lineas, r])).not.toContain("SECRETA");
   });
@@ -108,7 +108,7 @@ describe("T7: selección de proveedor y clave", () => {
   });
 
   it("el tope diario corta: con 0,05 $ de tope, la 2.ª pregunta recibe 503 presupuesto", async () => {
-    const deps = (e: ReturnType<typeof escenario>): Dependencias => ({ env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AI_DAILY_BUDGET_USD: "0.05" }, cargador, presupuesto: pres, fetch: e.fetch, ahora: e.ahora, registrar: () => {}, espera: async () => {} });
+    const deps = (e: ReturnType<typeof escenario>): Dependencias => ({ env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AI_DAILY_BUDGET_USD: "0.05" }, cargador, presupuesto: pres, cupoGlobal: null, fetch: e.fetch, ahora: e.ahora, registrar: () => {}, espera: async () => {} });
     const pres = crearPresupuesto();
     const mk = () => escenario([1000], () => texto("Solo puedo ayudarte con servicios públicos de la Comunidad de Madrid"));
     const a = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "3.3.3.3" }, deps(mk()));
@@ -126,9 +126,9 @@ describe(`T7: latencia (TIEMPO_TURNO_MS = ${TIEMPO_TURNO_MS / 1000} s)`, () => {
   async function turnoSimple(d: number) {
     const e = escenario([d], () => texto("Solo puedo ayudarte con servicios públicos de la Comunidad de Madrid"));
     const presupuesto = crearPresupuesto();
-    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "9.9.9.9" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, fetch: e.fetch, ahora: e.ahora, registrar: () => {}, espera: async () => {} });
+    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "9.9.9.9" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, cupoGlobal: null, fetch: e.fetch, ahora: e.ahora, registrar: () => {}, espera: async () => {} });
     const gasto = presupuesto.gastadoHoyUsd();
-    const otra = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "9.9.9.9" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, fetch: escenario([100], () => texto("Solo puedo ayudarte con servicios públicos de la Comunidad de Madrid")).fetch, registrar: () => {} });
+    const otra = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "9.9.9.9" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, cupoGlobal: null, fetch: escenario([100], () => texto("Solo puedo ayudarte con servicios públicos de la Comunidad de Madrid")).fetch, registrar: () => {} });
     return { status: r.status, modo: (r.cuerpo as { modo?: string }).modo, gasto, cupoDevuelto: otra.status !== 429 };
   }
   /** Un turno con herramienta: 1.ª llamada tarda d1 y la 2.ª (redactar) d2. */
@@ -136,9 +136,9 @@ describe(`T7: latencia (TIEMPO_TURNO_MS = ${TIEMPO_TURNO_MS / 1000} s)`, () => {
     const e = escenario([d1, d2], (n) => (n === 0 ? herramienta("ranking_deficit", { servicio: "farmacia" }) : texto(SEGUIR)));
     const presupuesto = crearPresupuesto();
     const lineas: Record<string, unknown>[] = [];
-    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("¿dónde faltan farmacias?")), ip: "8.8.8.8" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, fetch: e.fetch, ahora: e.ahora, registrar: (l) => lineas.push(l), espera: async () => {} });
+    const r = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("¿dónde faltan farmacias?")), ip: "8.8.8.8" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, cupoGlobal: null, fetch: e.fetch, ahora: e.ahora, registrar: (l) => lineas.push(l), espera: async () => {} });
     const gasto = presupuesto.gastadoHoyUsd();
-    const otra = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "8.8.8.8" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, fetch: escenario([100], () => texto("Solo puedo ayudarte con servicios públicos de la Comunidad de Madrid")).fetch, registrar: () => {} });
+    const otra = await manejarAgente({ metodo: "POST", cuerpo: JSON.stringify(pet("hola")), ip: "8.8.8.8" }, { env: { AGENTE_ACTIVO: "1", META_API_KEY: CLAVE_META, AGENTE_LIMITE_IP_DIA: "1" }, cargador, presupuesto, cupoGlobal: null, fetch: escenario([100], () => texto("Solo puedo ayudarte con servicios públicos de la Comunidad de Madrid")).fetch, registrar: () => {} });
     return { status: r.status, modo: (r.cuerpo as { modo?: string }).modo, validacion: lineas[0]?.validacion, gasto, cupoDevuelto: otra.status !== 429 };
   }
 

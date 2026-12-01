@@ -18,7 +18,7 @@ const herr = (name: string, args: unknown) =>
 const cargador = crearCargadorNode(process.cwd(), import.meta.url);
 const ENV = { AGENTE_ACTIVO: "1", BASETEN_API_KEY: "clave-falsa-r2" };
 function montar(fetchSim: typeof fetch, env: Record<string, string> = ENV): Dependencias {
-  return { env, cargador, presupuesto: crearPresupuesto(), registrar: () => {}, espera: async () => {}, fetch: fetchSim };
+  return { env, cargador, presupuesto: crearPresupuesto(), cupoGlobal: null, registrar: () => {}, espera: async () => {}, fetch: fetchSim };
 }
 function guion(f: (n: number) => Response): typeof fetch {
   let n = 0;

@@ -5450,6 +5450,120 @@ REGLAS
 12. Los centros de día de mayores no se cuentan como servicio (el registro los mezcla con hogares y clubes). Hay 6 servicios; no existe ningún otro.
 13. Método, si te lo preguntan (sin cifras): cada sección censal se representa por un punto y se mide la distancia en línea recta; en residencias se comparan las plazas con una referencia de plazas por cada 100 mayores que elige la persona en el panel (la media de la Comunidad, el IMSERSO de España o el IMSERSO de Madrid), y «plazas por cubrir» son las que harían falta para llegar a esa referencia. Para una cifra concreta, usa una herramienta.`;
 }
+/** Lo que se espera a Redis antes de darlo por caído (y responder sin IA). */
+var TIEMPO_REDIS_MS = 3e3;
+/** La clave de cada día caduca a los 2 días: Redis no acumula contadores viejos. */
+var CADUCIDAD_S = 172800;
+/** Prefijo propio del proyecto, por si la misma base de Redis se usa para otra cosa. */
+var PREFIJO_CLAVE = "donde-hace-falta:agente:ia";
+/** `AGENTE_LIMITE_GLOBAL_DIA`: entero >= 0 (0 = sin IA para nadie). Vacío o no válido: 5. */
+function limiteGlobalDia(env) {
+	const crudo = env.AGENTE_LIMITE_GLOBAL_DIA?.trim();
+	const v = crudo ? Number(crudo) : NaN;
+	return Number.isInteger(v) && v >= 0 ? v : 5;
+}
+/**
+* La integración de Upstash en Vercel crea `KV_REST_API_URL` + `KV_REST_API_TOKEN` (nombres heredados de Vercel KV); si se conecta
+* Upstash por su cuenta, `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`. Se aceptan las dos parejas, sin mezclarlas. Solo https.
+*/
+function credencialesRedis(env) {
+	for (const [u, t] of [["KV_REST_API_URL", "KV_REST_API_TOKEN"], ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]]) {
+		const url = env[u]?.trim().replace(/\/+$/, "");
+		const token = env[t]?.trim();
+		if (url && token && /^https:\/\/[^\s/]+$/.test(url)) return {
+			url,
+			token
+		};
+	}
+	return null;
+}
+/** Avisos para el log de arranque. Nunca incluyen el token ni la URL. */
+function avisosCupoGlobal(env) {
+	const avisos = [];
+	const crudo = env.AGENTE_LIMITE_GLOBAL_DIA?.trim();
+	if (crudo && limiteGlobalDia(env) !== Number(crudo)) avisos.push(`AGENTE_LIMITE_GLOBAL_DIA="${crudo.slice(0, 20)}" no es un entero >= 0: se usa 5.`);
+	if (!credencialesRedis(env)) avisos.push("Sin Upstash Redis (KV_REST_API_URL + KV_REST_API_TOKEN, o UPSTASH_REDIS_REST_URL + _TOKEN, con https): el agente responde SIN IA hasta que se configure.");
+	return avisos;
+}
+var claveDelDia = (dia) => `${PREFIJO_CLAVE}:${dia}`;
+/** Contador en Upstash Redis. Sin credenciales, un contador que siempre responde `sin_redis` (cerrado). */
+function crearCupoGlobal(env, f = fetch.bind(globalThis), tiempoMs = TIEMPO_REDIS_MS) {
+	const cred = credencialesRedis(env);
+	if (!cred) return {
+		consumir: async () => ({
+			ok: false,
+			motivo: "sin_redis"
+		}),
+		devolver: async () => {}
+	};
+	/** Varias órdenes en una sola petición (`/pipeline`). Devuelve el `result` de cada una o lanza si algo no cuadra. */
+	async function pipeline(ordenes) {
+		const control = new AbortController();
+		const reloj = setTimeout(() => control.abort(), tiempoMs);
+		try {
+			const r = await f(`${cred.url}/pipeline`, {
+				method: "POST",
+				headers: {
+					authorization: `Bearer ${cred.token}`,
+					"content-type": "application/json"
+				},
+				body: JSON.stringify(ordenes.map((o) => o.map(String))),
+				signal: control.signal
+			});
+			if (!r.ok) throw new Error(`Redis respondió ${r.status}`);
+			const cuerpo = await r.json();
+			if (!Array.isArray(cuerpo) || cuerpo.length !== ordenes.length) throw new Error("Respuesta de Redis inesperada");
+			return cuerpo.map((x) => {
+				if (typeof x !== "object" || x === null || "error" in x) throw new Error("Orden de Redis con error");
+				return x.result;
+			});
+		} finally {
+			clearTimeout(reloj);
+		}
+	}
+	return {
+		async consumir(dia, limite) {
+			if (limite <= 0) return {
+				ok: false,
+				motivo: "agotado"
+			};
+			const clave = claveDelDia(dia);
+			let usadas;
+			try {
+				const [n] = await pipeline([["INCR", clave], [
+					"EXPIRE",
+					clave,
+					CADUCIDAD_S
+				]]);
+				if (typeof n !== "number" || !Number.isInteger(n) || n < 1) return {
+					ok: false,
+					motivo: "error"
+				};
+				usadas = n;
+			} catch {
+				return {
+					ok: false,
+					motivo: "error"
+				};
+			}
+			if (usadas > limite) {
+				await pipeline([["DECR", clave]]).catch(() => {});
+				return {
+					ok: false,
+					motivo: "agotado"
+				};
+			}
+			return {
+				ok: true,
+				usadas,
+				limite
+			};
+		},
+		async devolver(dia) {
+			await pipeline([["DECR", claveDelDia(dia)]]).catch(() => {});
+		}
+	};
+}
 /**
 * Dólares que se reservan al empezar CADA llamada al proveedor y se cambian por el coste real al recibir la respuesta. Cubre una llamada
 * cara: ~6.000 tokens de entrada + 4.000 de salida (el máximo que se pide, razonamiento incluido) = 0,025 $. Así, con peticiones
@@ -6302,7 +6416,25 @@ async function manejarAgente(entrada, deps) {
 			limite
 		}
 	};
-	const devolverCupo = () => deps.presupuesto.devolverPregunta(entrada.ip);
+	const dia = diaMadrid(ahora());
+	let restantes = cupo.restantes;
+	if (deps.cupoGlobal) {
+		const global = await deps.cupoGlobal.consumir(dia, limiteGlobalDia(deps.env));
+		if (global.ok) restantes = Math.min(restantes, Math.max(0, global.limite - global.usadas));
+		if (!global.ok) {
+			deps.presupuesto.devolverPregunta(entrada.ip);
+			registrar({
+				evento: "agente_cupo_global",
+				motivo: global.motivo,
+				ms: ahora() - inicio
+			});
+			return NO_DISPONIBLE("presupuesto");
+		}
+	}
+	const devolverCupo = async () => {
+		deps.presupuesto.devolverPregunta(entrada.ip);
+		if (deps.cupoGlobal) await deps.cupoGlobal.devolver(dia);
+	};
 	const gasto = {
 		entrada: 0,
 		salida: 0,
@@ -6438,7 +6570,7 @@ async function manejarAgente(entrada, deps) {
 				acciones: deduplicar(salidasOk.flatMap((r) => r.acciones)),
 				pasos: salidasOk.map((r) => r.paso),
 				modo: "ia",
-				restantes: cupo.restantes,
+				restantes,
 				limite
 			};
 		} else {
@@ -6452,14 +6584,14 @@ async function manejarAgente(entrada, deps) {
 				acciones: deduplicar(salidasOk.flatMap((r) => r.acciones)),
 				pasos: salidasOk.map((r) => r.paso),
 				modo: "reglas",
-				restantes: cupo.restantes,
+				restantes,
 				limite,
 				...descartado ? { motivo: "revisada" } : {}
 			};
 			else respuesta = {
 				...await responderSinIA(peticion, entorno),
 				modo: "reglas",
-				restantes: cupo.restantes,
+				restantes,
 				limite
 			};
 		}
@@ -6482,7 +6614,7 @@ async function manejarAgente(entrada, deps) {
 			cuerpo: respuesta
 		};
 	} catch (e) {
-		if (gasto.llamadas === 0) devolverCupo();
+		if (gasto.llamadas === 0) await devolverCupo();
 		let salida;
 		let tipo;
 		if (e instanceof ErrorPresupuesto) {
@@ -6666,7 +6798,11 @@ function crearCargadorNode(cwd, base) {
 // servidor/vercel.ts
 var cargador = crearCargadorNode(process.cwd(), import.meta.url);
 var presupuesto = crearPresupuesto();
-for (const aviso of [...avisosProveedor(process.env), ...avisosDeConfiguracion(process.env)]) console.warn(`[agente] ${aviso}`);
+for (const aviso of [
+	...avisosProveedor(process.env),
+	...avisosDeConfiguracion(process.env),
+	...avisosCupoGlobal(process.env)
+]) console.warn(`[agente] ${aviso}`);
 /** Cuerpo en texto: Vercel suele entregarlo ya leído en `req.body`; si no, se lee el flujo con un tope. */
 async function leerCuerpo(req, maximo = MAX_CUERPO_CARACTERES) {
 	const b = req.body;
@@ -6692,7 +6828,7 @@ function ipDe(req) {
 	const h = req.headers["x-forwarded-for"];
 	return (Array.isArray(h) ? h[0] : h)?.split(",")[0]?.trim() || req.headers["x-real-ip"] || req.socket?.remoteAddress || "desconocida";
 }
-async function atender(req, res, env = process.env) {
+async function atender(req, res, env = process.env, fetchRedis) {
 	let salida;
 	const tipo = String(req.headers["content-type"] ?? "").toLowerCase();
 	if ((req.method ?? "GET") === "POST" && !tipo.startsWith("application/json")) salida = {
@@ -6713,7 +6849,8 @@ async function atender(req, res, env = process.env) {
 		}, {
 			env,
 			cargador,
-			presupuesto
+			presupuesto,
+			cupoGlobal: crearCupoGlobal(env, fetchRedis)
 		});
 	}
 	res.statusCode = salida.status;

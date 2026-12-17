@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generado": "2026-12-17T20:52:06+01:00",
+  "generado": "2026-12-18T00:44:51+01:00",
   "modo": "tiempo_real",
-  "fecha_referencia": "2026-12-17T20:00:00+01:00",
+  "fecha_referencia": "2026-12-18T00:00:00+01:00",
   "capas": {
     "aire": {
-      "ultimo_dato": "2026-12-17T20:00:00+01:00",
+      "ultimo_dato": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "estado": "ok"
     },
@@ -15,7 +15,7 @@
       "estado": "ok"
     },
     "viento": {
-      "ultimo_dato": "2026-12-17T20:45:00+01:00",
+      "ultimo_dato": "2026-12-18T00:30:00+01:00",
       "fuente": "open-meteo:forecast",
       "estado": "ok"
     }
@@ -24,19 +24,15 @@
     {
       "lugar": "est:28005002",
       "variable": "no2",
-      "valor": 27,
+      "valor": 4,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 27,
+      "valor_regla": 4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         41,
         30,
@@ -56,25 +52,25 @@
         10,
         24,
         23,
-        27
+        27,
+        18,
+        15,
+        11,
+        4
       ]
     },
     {
       "lugar": "est:28005002",
       "variable": "o3",
-      "valor": 31,
+      "valor": 57,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 55.4,
+      "valor_regla": 47,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         2,
         13,
@@ -94,25 +90,25 @@
         66,
         51,
         52,
-        31
+        31,
+        36,
+        38,
+        45,
+        57
       ]
     },
     {
       "lugar": "est:28005002",
       "variable": "pm10",
-      "valor": 3,
+      "valor": 5,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 4.3,
+      "valor_regla": 4.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         8,
         12,
@@ -132,7 +128,11 @@
         4,
         1,
         1,
-        3
+        3,
+        8,
+        2,
+        4,
+        5
       ]
     },
     {
@@ -140,17 +140,13 @@
       "variable": "pm25",
       "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 4.4,
+      "valor_regla": 3.9,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         20,
         16,
@@ -170,25 +166,25 @@
         4,
         1,
         1,
+        1,
+        1,
+        2,
+        1,
         1
       ]
     },
     {
       "lugar": "est:28006004",
       "variable": "no2",
-      "valor": 19,
+      "valor": 9,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 19,
+      "valor_regla": 9,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         22,
         26,
@@ -208,25 +204,25 @@
         7,
         8,
         9,
-        19
+        19,
+        21,
+        17,
+        12,
+        9
       ]
     },
     {
       "lugar": "est:28006004",
       "variable": "o3",
-      "valor": 49,
+      "valor": 54,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 65.6,
+      "valor_regla": 56.1,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         24,
         16,
@@ -246,25 +242,25 @@
         72,
         72,
         71,
-        49
+        49,
+        39,
+        43,
+        49,
+        54
       ]
     },
     {
       "lugar": "est:28006004",
       "variable": "pm10",
-      "valor": 2,
+      "valor": 5,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 10,
+      "valor_regla": 9.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         22,
         11,
@@ -284,25 +280,25 @@
         3,
         1,
         2,
-        2
+        2,
+        4,
+        9,
+        9,
+        5
       ]
     },
     {
       "lugar": "est:28007004",
       "variable": "no2",
-      "valor": 25,
+      "valor": 7,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 25,
+      "valor_regla": 7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         56,
         23,
@@ -322,25 +318,25 @@
         11,
         16,
         18,
-        25
+        25,
+        21,
+        15,
+        12,
+        7
       ]
     },
     {
       "lugar": "est:28007004",
       "variable": "o3",
-      "valor": 37,
+      "valor": 55,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 56.6,
+      "valor_regla": 46.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         4,
         22,
@@ -360,7 +356,11 @@
         55,
         45,
         44,
-        37
+        37,
+        38,
+        48,
+        50,
+        55
       ]
     },
     {
@@ -368,17 +368,13 @@
       "variable": "pm25",
       "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 3.1,
+      "valor_regla": 2.7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         12,
         9,
@@ -398,25 +394,25 @@
         1,
         3,
         3,
+        1,
+        1,
+        1,
+        1,
         1
       ]
     },
     {
       "lugar": "est:28009001",
       "variable": "no2",
-      "valor": 17,
+      "valor": 10,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 17,
+      "valor_regla": 10,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         22,
         14,
@@ -436,25 +432,25 @@
         8,
         13,
         11,
-        17
+        17,
+        30,
+        32,
+        17,
+        10
       ]
     },
     {
       "lugar": "est:28009001",
       "variable": "o3",
-      "valor": 65,
+      "valor": 59,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 69.1,
+      "valor_regla": 57.9,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         23,
         37,
@@ -474,25 +470,25 @@
         76,
         71,
         75,
-        65
+        65,
+        38,
+        31,
+        48,
+        59
       ]
     },
     {
       "lugar": "est:28009001",
       "variable": "pm25",
-      "valor": 4,
+      "valor": 5,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 9.9,
+      "valor_regla": 9.1,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         24,
         23,
@@ -512,25 +508,25 @@
         1,
         1,
         4,
-        4
+        4,
+        4,
+        5,
+        6,
+        5
       ]
     },
     {
       "lugar": "est:28013002",
       "variable": "no2",
-      "valor": 26,
+      "valor": 11,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 26,
+      "valor_regla": 11,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         9,
         8,
@@ -550,25 +546,25 @@
         10,
         15,
         27,
-        26
+        26,
+        21,
+        20,
+        14,
+        11
       ]
     },
     {
       "lugar": "est:28013002",
       "variable": "o3",
-      "valor": 43,
+      "valor": 49,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 53.4,
+      "valor_regla": 49.6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         45,
         47,
@@ -588,25 +584,25 @@
         61,
         54,
         41,
-        43
+        43,
+        47,
+        49,
+        53,
+        49
       ]
     },
     {
       "lugar": "est:28013002",
       "variable": "pm10",
-      "valor": 4,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 9.9,
+      "valor_regla": 8.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         30,
         24,
@@ -626,25 +622,25 @@
         2,
         8,
         8,
-        4
+        4,
+        5,
+        2,
+        5,
+        2
       ]
     },
     {
       "lugar": "est:28014002",
       "variable": "no2",
-      "valor": 16,
+      "valor": 5,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 16,
+      "valor_regla": 5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         23,
         5,
@@ -664,25 +660,25 @@
         11,
         12,
         17,
-        16
+        16,
+        13,
+        11,
+        10,
+        5
       ]
     },
     {
       "lugar": "est:28014002",
       "variable": "o3",
-      "valor": 44,
+      "valor": 62,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 58.6,
+      "valor_regla": 52.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         25,
         52,
@@ -702,25 +698,25 @@
         60,
         54,
         45,
-        44
+        44,
+        48,
+        53,
+        54,
+        62
       ]
     },
     {
       "lugar": "est:28014002",
       "variable": "pm10",
-      "valor": 13,
+      "valor": 8,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 14.4,
+      "valor_regla": 13.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         30,
         25,
@@ -740,25 +736,25 @@
         13,
         12,
         17,
-        13
+        13,
+        9,
+        9,
+        8,
+        8
       ]
     },
     {
       "lugar": "est:28016001",
       "variable": "no2",
-      "valor": 1,
+      "valor": 4,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 1,
+      "valor_regla": 4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         19,
         13,
@@ -778,25 +774,25 @@
         1,
         1,
         1,
-        1
+        1,
+        1,
+        2,
+        3,
+        4
       ]
     },
     {
       "lugar": "est:28016001",
       "variable": "o3",
-      "valor": 78,
+      "valor": 59,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 76.2,
+      "valor_regla": 74.6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         32,
         39,
@@ -816,25 +812,25 @@
         79,
         79,
         78,
-        78
+        78,
+        78,
+        76,
+        70,
+        59
       ]
     },
     {
       "lugar": "est:28016001",
       "variable": "pm10",
-      "valor": 1,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
       "valor_regla": 1.3,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         5,
         1,
@@ -854,25 +850,25 @@
         1,
         1,
         1,
-        1
+        1,
+        1,
+        1,
+        1,
+        2
       ]
     },
     {
       "lugar": "est:28016001",
       "variable": "pm25",
-      "valor": 1,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
       "valor_regla": 1.2,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         4,
         2,
@@ -892,25 +888,25 @@
         1,
         1,
         1,
-        1
+        1,
+        1,
+        1,
+        1,
+        2
       ]
     },
     {
       "lugar": "est:28045002",
       "variable": "no2",
-      "valor": 15,
+      "valor": 12,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 15,
+      "valor_regla": 12,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         12,
         13,
@@ -930,25 +926,25 @@
         7,
         9,
         9,
-        15
+        15,
+        20,
+        21,
+        19,
+        12
       ]
     },
     {
       "lugar": "est:28045002",
       "variable": "o3",
-      "valor": 68,
+      "valor": 48,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 72.8,
+      "valor_regla": 60.1,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         55,
         51,
@@ -968,25 +964,25 @@
         76,
         77,
         77,
-        68
+        68,
+        51,
+        42,
+        42,
+        48
       ]
     },
     {
       "lugar": "est:28045002",
       "variable": "pm10",
-      "valor": 1,
+      "valor": 9,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
       "valor_regla": 6.3,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         20,
         16,
@@ -1006,25 +1002,25 @@
         1,
         1,
         1,
-        1
+        1,
+        1,
+        6,
+        10,
+        9
       ]
     },
     {
       "lugar": "est:28047002",
       "variable": "no2",
-      "valor": 48,
+      "valor": 47,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 48,
+      "valor_regla": 47,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         14,
         13,
@@ -1044,25 +1040,25 @@
         10,
         20,
         28,
-        48
+        48,
+        56,
+        23,
+        50,
+        47
       ]
     },
     {
       "lugar": "est:28047002",
       "variable": "o3",
-      "valor": 29,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 60.2,
+      "valor_regla": 34.1,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         38,
         37,
@@ -1082,25 +1078,25 @@
         69,
         59,
         51,
-        29
+        29,
+        19,
+        37,
+        7,
+        2
       ]
     },
     {
       "lugar": "est:28047002",
       "variable": "pm25",
-      "valor": 5,
+      "valor": 20,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 3.7,
+      "valor_regla": 5.3,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         16,
         13,
@@ -1120,25 +1116,25 @@
         1,
         1,
         5,
-        5
+        5,
+        19,
+        8,
+        5,
+        20
       ]
     },
     {
       "lugar": "est:28049003",
       "variable": "no2",
-      "valor": 37,
+      "valor": 15,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 37,
+      "valor_regla": 15,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         55,
         45,
@@ -1158,25 +1154,25 @@
         8,
         28,
         34,
-        37
+        37,
+        36,
+        24,
+        17,
+        15
       ]
     },
     {
       "lugar": "est:28049003",
       "variable": "o3",
-      "valor": 21,
+      "valor": 43,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 51,
+      "valor_regla": 37.6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         1,
         1,
@@ -1196,25 +1192,25 @@
         60,
         43,
         34,
-        21
+        21,
+        22,
+        35,
+        43,
+        43
       ]
     },
     {
       "lugar": "est:28049003",
       "variable": "pm10",
-      "valor": 10,
+      "valor": 6,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 17.2,
+      "valor_regla": 15.2,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         40,
         33,
@@ -1234,25 +1230,25 @@
         20,
         14,
         12,
-        10
+        10,
+        8,
+        8,
+        7,
+        6
       ]
     },
     {
       "lugar": "est:28049003",
       "variable": "pm25",
-      "valor": 7,
+      "valor": 3,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 6.3,
+      "valor_regla": 6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         15,
         11,
@@ -1272,25 +1268,25 @@
         2,
         5,
         7,
-        7
+        7,
+        4,
+        6,
+        4,
+        3
       ]
     },
     {
       "lugar": "est:28058004",
       "variable": "no2",
-      "valor": 20,
+      "valor": 4,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 20,
+      "valor_regla": 4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         45,
         16,
@@ -1310,25 +1306,25 @@
         13,
         18,
         20,
-        20
+        20,
+        16,
+        10,
+        7,
+        4
       ]
     },
     {
       "lugar": "est:28058004",
       "variable": "o3",
-      "valor": 41,
+      "valor": 61,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 54.2,
+      "valor_regla": 50.2,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         8,
         29,
@@ -1348,25 +1344,25 @@
         54,
         45,
         43,
-        41
+        41,
+        44,
+        56,
+        58,
+        61
       ]
     },
     {
       "lugar": "est:28058004",
       "variable": "pm10",
-      "valor": 3,
+      "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 7.8,
+      "valor_regla": 6.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         35,
         30,
@@ -1386,25 +1382,25 @@
         1,
         2,
         3,
-        3
+        3,
+        4,
+        2,
+        1,
+        1
       ]
     },
     {
       "lugar": "est:28065014",
       "variable": "no2",
-      "valor": 28,
+      "valor": 8,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 28,
+      "valor_regla": 8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         47,
         26,
@@ -1424,25 +1420,25 @@
         16,
         22,
         25,
-        28
+        28,
+        25,
+        17,
+        13,
+        8
       ]
     },
     {
       "lugar": "est:28065014",
       "variable": "o3",
-      "valor": 42,
+      "valor": 66,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 61,
+      "valor_regla": 52.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         11,
         25,
@@ -1462,7 +1458,11 @@
         59,
         49,
         44,
-        42
+        42,
+        43,
+        57,
+        60,
+        66
       ]
     },
     {
@@ -1470,17 +1470,13 @@
       "variable": "pm10",
       "valor": 11,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 12.9,
+      "valor_regla": 12.7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         45,
         35,
@@ -1500,6 +1496,10 @@
         3,
         7,
         11,
+        11,
+        12,
+        11,
+        11,
         11
       ]
     },
@@ -1508,17 +1508,13 @@
       "variable": "pm25",
       "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 2.9,
+      "valor_regla": 2.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         8,
         8,
@@ -1538,25 +1534,25 @@
         3,
         3,
         2,
+        2,
+        2,
+        3,
+        2,
         2
       ]
     },
     {
       "lugar": "est:28067001",
       "variable": "no2",
-      "valor": 10,
+      "valor": 9,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 10,
+      "valor_regla": 9,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         28,
         26,
@@ -1576,25 +1572,25 @@
         4,
         6,
         7,
-        10
+        10,
+        20,
+        20,
+        12,
+        9
       ]
     },
     {
       "lugar": "est:28067001",
       "variable": "o3",
-      "valor": 52,
+      "valor": 33,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 66.1,
+      "valor_regla": 49,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         15,
         13,
@@ -1614,25 +1610,25 @@
         75,
         76,
         62,
-        52
+        52,
+        33,
+        29,
+        32,
+        33
       ]
     },
     {
       "lugar": "est:28067001",
       "variable": "pm10",
-      "valor": 8,
+      "valor": 19,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 9,
+      "valor_regla": 10.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         14,
         14,
@@ -1652,25 +1648,25 @@
         null,
         4,
         6,
-        8
+        8,
+        12,
+        14,
+        17,
+        19
       ]
     },
     {
       "lugar": "est:28074007",
       "variable": "no2",
-      "valor": 29,
+      "valor": 8,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 29,
+      "valor_regla": 8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         70,
         41,
@@ -1690,25 +1686,25 @@
         20,
         26,
         33,
-        29
+        29,
+        26,
+        19,
+        13,
+        8
       ]
     },
     {
       "lugar": "est:28074007",
       "variable": "o3",
-      "valor": 39,
+      "valor": 58,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 56.5,
+      "valor_regla": 46,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         1,
         13,
@@ -1728,25 +1724,25 @@
         55,
         43,
         36,
-        39
+        39,
+        37,
+        48,
+        52,
+        58
       ]
     },
     {
       "lugar": "est:28074007",
       "variable": "pm10",
-      "valor": 2,
+      "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 10.1,
+      "valor_regla": 8.7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         45,
         35,
@@ -1766,25 +1762,25 @@
         2,
         1,
         4,
-        2
+        2,
+        3,
+        2,
+        1,
+        1
       ]
     },
     {
       "lugar": "est:28074007",
       "variable": "pm25",
-      "valor": 5,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 6.3,
+      "valor_regla": 5.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         20,
         18,
@@ -1804,25 +1800,25 @@
         2,
         2,
         3,
-        5
+        5,
+        5,
+        5,
+        3,
+        2
       ]
     },
     {
       "lugar": "est:28080003",
       "variable": "no2",
-      "valor": 19,
+      "valor": 7,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 19,
+      "valor_regla": 7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         34,
         45,
@@ -1842,25 +1838,25 @@
         7,
         12,
         14,
-        19
+        19,
+        10,
+        8,
+        8,
+        7
       ]
     },
     {
       "lugar": "est:28080003",
       "variable": "o3",
-      "valor": 42,
+      "valor": 58,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 66.4,
+      "valor_regla": 56,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         21,
         15,
@@ -1880,25 +1876,25 @@
         74,
         58,
         47,
-        42
+        42,
+        54,
+        57,
+        58,
+        58
       ]
     },
     {
       "lugar": "est:28080003",
       "variable": "pm10",
-      "valor": 4,
+      "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 6.5,
+      "valor_regla": 5.9,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         22,
         24,
@@ -1918,25 +1914,25 @@
         1,
         1,
         2,
-        4
+        4,
+        5,
+        5,
+        2,
+        1
       ]
     },
     {
       "lugar": "est:28092005",
       "variable": "no2",
-      "valor": 33,
+      "valor": 4,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 33,
+      "valor_regla": 4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         45,
         24,
@@ -1956,25 +1952,25 @@
         8,
         39,
         42,
-        33
+        33,
+        33,
+        24,
+        7,
+        4
       ]
     },
     {
       "lugar": "est:28092005",
       "variable": "o3",
-      "valor": 34,
+      "valor": 64,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 53.6,
+      "valor_regla": 44.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         11,
         27,
@@ -1994,25 +1990,25 @@
         61,
         32,
         30,
-        34
+        34,
+        32,
+        45,
+        58,
+        64
       ]
     },
     {
       "lugar": "est:28092005",
       "variable": "pm10",
-      "valor": 7,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 5.4,
+      "valor_regla": 5.1,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         25,
         18,
@@ -2032,25 +2028,25 @@
         3,
         3,
         6,
-        7
+        7,
+        7,
+        5,
+        1,
+        2
       ]
     },
     {
       "lugar": "est:28102001",
       "variable": "no2",
-      "valor": 5,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 5,
+      "valor_regla": 2,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         4,
         3,
@@ -2070,25 +2066,25 @@
         4,
         5,
         5,
-        5
+        5,
+        4,
+        4,
+        3,
+        2
       ]
     },
     {
       "lugar": "est:28102001",
       "variable": "o3",
-      "valor": 53,
+      "valor": 66,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 66.2,
+      "valor_regla": 60.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         60,
         55,
@@ -2108,25 +2104,25 @@
         70,
         63,
         58,
-        53
+        53,
+        53,
+        57,
+        64,
+        66
       ]
     },
     {
       "lugar": "est:28102001",
       "variable": "pm10",
-      "valor": 3,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 3.6,
+      "valor_regla": 3.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         10,
         11,
@@ -2146,25 +2142,25 @@
         1,
         1,
         1,
-        3
+        3,
+        5,
+        2,
+        3,
+        2
       ]
     },
     {
       "lugar": "est:28106001",
       "variable": "no2",
-      "valor": 23,
+      "valor": 7,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 23,
+      "valor_regla": 7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         17,
         13,
@@ -2184,25 +2180,25 @@
         13,
         18,
         24,
-        23
+        23,
+        20,
+        15,
+        9,
+        7
       ]
     },
     {
       "lugar": "est:28106001",
       "variable": "o3",
-      "valor": 36,
+      "valor": 60,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 54.1,
+      "valor_regla": 47.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         26,
         32,
@@ -2222,25 +2218,25 @@
         55,
         46,
         38,
-        36
+        36,
+        41,
+        50,
+        56,
+        60
       ]
     },
     {
       "lugar": "est:28106001",
       "variable": "pm25",
-      "valor": 6,
+      "valor": 4,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 5.5,
+      "valor_regla": 5.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         13,
         13,
@@ -2260,25 +2256,25 @@
         3,
         4,
         5,
-        6
+        6,
+        6,
+        6,
+        5,
+        4
       ]
     },
     {
       "lugar": "est:28115003",
       "variable": "no2",
-      "valor": 31,
+      "valor": 12,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 31,
+      "valor_regla": 12,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         41,
         42,
@@ -2298,25 +2294,25 @@
         19,
         21,
         30,
-        31
+        31,
+        25,
+        17,
+        13,
+        12
       ]
     },
     {
       "lugar": "est:28115003",
       "variable": "o3",
-      "valor": 32,
+      "valor": 50,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 59.9,
+      "valor_regla": 45.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         6,
         11,
@@ -2336,25 +2332,25 @@
         63,
         51,
         31,
-        32
+        32,
+        38,
+        47,
+        51,
+        50
       ]
     },
     {
       "lugar": "est:28115003",
       "variable": "pm25",
-      "valor": 4,
+      "valor": 5,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 7.2,
+      "valor_regla": 7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         19,
         19,
@@ -2374,7 +2370,11 @@
         1,
         1,
         1,
-        4
+        4,
+        5,
+        7,
+        6,
+        5
       ]
     },
     {
@@ -2382,7 +2382,7 @@
       "variable": "no2",
       "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
@@ -2390,12 +2390,12 @@
       "provisional": true,
       "serie": [
         null,
-        null,
-        null,
-        null,
-        null,
         2,
         2,
+        1,
+        1,
+        1,
+        1,
         1,
         1,
         1,
@@ -2418,19 +2418,15 @@
     {
       "lugar": "est:28120001",
       "variable": "o3",
-      "valor": 84,
+      "valor": 82,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 82,
+      "valor_regla": 83,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         76,
         72,
@@ -2450,25 +2446,25 @@
         82,
         84,
         84,
-        84
+        84,
+        85,
+        82,
+        81,
+        82
       ]
     },
     {
       "lugar": "est:28120001",
       "variable": "pm10",
-      "valor": 5,
+      "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 2.3,
+      "valor_regla": 2.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         1,
         1,
@@ -2488,25 +2484,25 @@
         7,
         3,
         3,
-        5
+        5,
+        3,
+        5,
+        4,
+        1
       ]
     },
     {
       "lugar": "est:28120001",
       "variable": "pm25",
-      "valor": 4,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 4.4,
+      "valor_regla": 4.7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         1,
         1,
@@ -2526,25 +2522,25 @@
         15,
         5,
         9,
-        4
+        4,
+        5,
+        12,
+        4,
+        2
       ]
     },
     {
       "lugar": "est:28123002",
       "variable": "no2",
-      "valor": 45,
+      "valor": 15,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 45,
+      "valor_regla": 15,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         40,
         14,
@@ -2564,25 +2560,25 @@
         18,
         32,
         48,
-        45
+        45,
+        34,
+        26,
+        21,
+        15
       ]
     },
     {
       "lugar": "est:28123002",
       "variable": "o3",
-      "valor": 19,
+      "valor": 53,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 49.6,
+      "valor_regla": 36.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         5,
         27,
@@ -2602,25 +2598,25 @@
         61,
         37,
         17,
-        19
+        19,
+        27,
+        35,
+        45,
+        53
       ]
     },
     {
       "lugar": "est:28123002",
       "variable": "pm10",
-      "valor": 21,
+      "valor": 8,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
       "valor_regla": 10.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         26,
         23,
@@ -2640,25 +2636,25 @@
         9,
         11,
         13,
-        21
+        21,
+        16,
+        10,
+        8,
+        8
       ]
     },
     {
       "lugar": "est:28127004",
       "variable": "no2",
-      "valor": 30,
+      "valor": 9,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 30,
+      "valor_regla": 9,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         15,
         24,
@@ -2678,25 +2674,25 @@
         13,
         22,
         35,
-        30
+        30,
+        19,
+        15,
+        12,
+        9
       ]
     },
     {
       "lugar": "est:28127004",
       "variable": "o3",
-      "valor": 28,
+      "valor": 51,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 60.4,
+      "valor_regla": 45.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         31,
         22,
@@ -2716,25 +2712,25 @@
         69,
         61,
         26,
-        28
+        28,
+        39,
+        42,
+        47,
+        51
       ]
     },
     {
       "lugar": "est:28127004",
       "variable": "pm10",
-      "valor": 7,
+      "valor": 6,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 3.6,
+      "valor_regla": 4.2,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         10,
         8,
@@ -2754,25 +2750,25 @@
         2,
         3,
         5,
-        7
+        7,
+        8,
+        7,
+        7,
+        6
       ]
     },
     {
       "lugar": "est:28133002",
       "variable": "no2",
-      "valor": 8,
+      "valor": 3,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 8,
+      "valor_regla": 3,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         14,
         7,
@@ -2792,25 +2788,25 @@
         6,
         6,
         8,
-        8
+        8,
+        6,
+        5,
+        4,
+        3
       ]
     },
     {
       "lugar": "est:28133002",
       "variable": "o3",
-      "valor": 58,
+      "valor": 65,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 63,
+      "valor_regla": 59.2,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         41,
         57,
@@ -2830,25 +2826,25 @@
         56,
         54,
         58,
-        58
+        58,
+        60,
+        60,
+        63,
+        65
       ]
     },
     {
       "lugar": "est:28133002",
       "variable": "pm10",
-      "valor": 3,
+      "valor": 2,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 3.7,
+      "valor_regla": 3.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         10,
         11,
@@ -2868,25 +2864,25 @@
         12,
         2,
         1,
-        3
+        3,
+        2,
+        2,
+        2,
+        2
       ]
     },
     {
       "lugar": "est:28134002",
       "variable": "no2",
-      "valor": 11,
+      "valor": 6,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 11,
+      "valor_regla": 6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         25,
         28,
@@ -2906,25 +2902,25 @@
         4,
         3,
         4,
-        11
+        11,
+        19,
+        14,
+        7,
+        6
       ]
     },
     {
       "lugar": "est:28134002",
       "variable": "o3",
-      "valor": 60,
+      "valor": 55,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 70.1,
+      "valor_regla": 61.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         22,
         15,
@@ -2944,25 +2940,25 @@
         77,
         80,
         80,
-        60
+        60,
+        43,
+        45,
+        54,
+        55
       ]
     },
     {
       "lugar": "est:28134002",
       "variable": "pm10",
-      "valor": 5,
+      "valor": 9,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 9.7,
+      "valor_regla": 9.4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         14,
         7,
@@ -2982,25 +2978,25 @@
         3,
         5,
         5,
-        5
+        5,
+        5,
+        8,
+        10,
+        9
       ]
     },
     {
       "lugar": "est:28148004",
       "variable": "no2",
-      "valor": 62,
+      "valor": 21,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 62,
+      "valor_regla": 21,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         41,
         42,
@@ -3020,25 +3016,25 @@
         20,
         28,
         34,
-        62
+        62,
+        47,
+        47,
+        29,
+        21
       ]
     },
     {
       "lugar": "est:28148004",
       "variable": "o3",
-      "valor": 21,
+      "valor": 42,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 59.8,
+      "valor_regla": 40.2,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         3,
         10,
@@ -3058,25 +3054,25 @@
         65,
         57,
         51,
-        21
+        21,
+        26,
+        27,
+        33,
+        42
       ]
     },
     {
       "lugar": "est:28148004",
       "variable": "pm10",
-      "valor": 14,
+      "valor": 23,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 14.4,
+      "valor_regla": 16.7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         40,
         35,
@@ -3096,7 +3092,11 @@
         6,
         7,
         8,
-        14
+        14,
+        26,
+        31,
+        30,
+        23
       ]
     },
     {
@@ -3104,17 +3104,13 @@
       "variable": "pm25",
       "valor": 9,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 6.2,
+      "valor_regla": 7.1,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         13,
         19,
@@ -3134,25 +3130,25 @@
         2,
         5,
         4,
+        9,
+        14,
+        10,
+        13,
         9
       ]
     },
     {
       "lugar": "est:28161001",
       "variable": "no2",
-      "valor": 13,
+      "valor": 6,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 13,
+      "valor_regla": 6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         25,
         21,
@@ -3172,25 +3168,25 @@
         8,
         12,
         14,
-        13
+        13,
+        11,
+        8,
+        7,
+        6
       ]
     },
     {
       "lugar": "est:28161001",
       "variable": "o3",
-      "valor": 49,
+      "valor": 60,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 58.6,
+      "valor_regla": 55,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         20,
         28,
@@ -3210,25 +3206,25 @@
         60,
         53,
         47,
-        49
+        49,
+        54,
+        57,
+        60,
+        60
       ]
     },
     {
       "lugar": "est:28161001",
       "variable": "pm25",
-      "valor": 1,
+      "valor": 17,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 5.5,
+      "valor_regla": 6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         13,
         10,
@@ -3248,7 +3244,11 @@
         1,
         2,
         2,
-        1
+        1,
+        1,
+        2,
+        14,
+        17
       ]
     },
     {
@@ -3256,17 +3256,13 @@
       "variable": "no2",
       "valor": 4,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
       "valor_regla": 4,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         17,
         18,
@@ -3286,25 +3282,25 @@
         3,
         3,
         4,
+        4,
+        3,
+        3,
+        3,
         4
       ]
     },
     {
       "lugar": "est:28171001",
       "variable": "o3",
-      "valor": 53,
+      "valor": 62,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 59.2,
+      "valor_regla": 59.8,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         27,
         24,
@@ -3324,7 +3320,11 @@
         59,
         65,
         57,
-        53
+        53,
+        57,
+        62,
+        63,
+        62
       ]
     },
     {
@@ -3332,17 +3332,13 @@
       "variable": "pm10",
       "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
       "valor_regla": 4.7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         12,
         12,
@@ -3362,25 +3358,25 @@
         2,
         2,
         1,
+        1,
+        3,
+        14,
+        1,
         1
       ]
     },
     {
       "lugar": "est:28171001",
       "variable": "pm25",
-      "valor": 1,
+      "valor": 3,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 6.3,
+      "valor_regla": 5.7,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         10,
         11,
@@ -3400,25 +3396,25 @@
         2,
         1,
         1,
-        1
+        1,
+        3,
+        2,
+        2,
+        3
       ]
     },
     {
       "lugar": "est:28180001",
       "variable": "no2",
-      "valor": 11,
+      "valor": 6,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "1h",
-      "valor_regla": 11,
+      "valor_regla": 6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         8,
         6,
@@ -3438,25 +3434,25 @@
         8,
         10,
         13,
-        11
+        11,
+        9,
+        9,
+        7,
+        6
       ]
     },
     {
       "lugar": "est:28180001",
       "variable": "o3",
-      "valor": 55,
+      "valor": 61,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media8h",
-      "valor_regla": 61.4,
+      "valor_regla": 58.5,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         45,
         43,
@@ -3476,7 +3472,11 @@
         64,
         58,
         52,
-        55
+        55,
+        59,
+        57,
+        62,
+        61
       ]
     },
     {
@@ -3484,17 +3484,13 @@
       "variable": "pm25",
       "valor": 1,
       "unidad": "µg/m³",
-      "hora": "2026-12-17T20:00:00+01:00",
+      "hora": "2026-12-18T00:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
       "nivel": "bajo",
       "regla": "media24h",
-      "valor_regla": 2.9,
+      "valor_regla": 2.6,
       "provisional": true,
       "serie": [
-        null,
-        null,
-        null,
-        null,
         null,
         10,
         9,
@@ -3514,6 +3510,10 @@
         2,
         3,
         2,
+        1,
+        1,
+        1,
+        1,
         1
       ]
     },
@@ -6276,7 +6276,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28006004",
@@ -6285,7 +6285,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28007004",
@@ -6294,7 +6294,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28009001",
@@ -6303,7 +6303,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28013002",
@@ -6312,7 +6312,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ARAN",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28014002",
@@ -6321,7 +6321,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28016001",
@@ -6330,7 +6330,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28045002",
@@ -6339,7 +6339,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28047002",
@@ -6348,7 +6348,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:VILL",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28049003",
@@ -6357,7 +6357,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28058004",
@@ -6366,7 +6366,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28065014",
@@ -6375,7 +6375,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28067001",
@@ -6384,7 +6384,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28074007",
@@ -6393,7 +6393,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28080003",
@@ -6402,7 +6402,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ROZA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28092005",
@@ -6411,7 +6411,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28102001",
@@ -6420,7 +6420,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28106001",
@@ -6429,7 +6429,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28115003",
@@ -6438,7 +6438,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:FACF",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28120001",
@@ -6447,7 +6447,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:VILL",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28123002",
@@ -6456,7 +6456,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28127004",
@@ -6465,7 +6465,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ROZA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28133002",
@@ -6474,7 +6474,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:VILL",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28134002",
@@ -6483,7 +6483,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28148004",
@@ -6492,7 +6492,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28161001",
@@ -6501,7 +6501,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28171001",
@@ -6510,7 +6510,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ROZA",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28180001",
@@ -6519,261 +6519,261 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ARAN",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     }
   ],
   "viento": [
     {
       "lat": 39.9,
       "lon": -4.55,
-      "velocidad_kmh": 6.0,
-      "direccion_grados": 245
+      "velocidad_kmh": 6.5,
+      "direccion_grados": 236
     },
     {
       "lat": 39.9,
       "lon": -4.3,
-      "velocidad_kmh": 10.0,
-      "direccion_grados": 257
-    },
-    {
-      "lat": 39.9,
-      "lon": -4.05,
-      "velocidad_kmh": 10.8,
-      "direccion_grados": 255
-    },
-    {
-      "lat": 39.9,
-      "lon": -3.8,
-      "velocidad_kmh": 7.0,
-      "direccion_grados": 249
-    },
-    {
-      "lat": 39.9,
-      "lon": -3.55,
-      "velocidad_kmh": 10.4,
-      "direccion_grados": 250
-    },
-    {
-      "lat": 39.9,
-      "lon": -3.3,
-      "velocidad_kmh": 11.1,
-      "direccion_grados": 245
-    },
-    {
-      "lat": 39.9,
-      "lon": -3.05,
-      "velocidad_kmh": 9.7,
+      "velocidad_kmh": 8.0,
       "direccion_grados": 243
     },
     {
+      "lat": 39.9,
+      "lon": -4.05,
+      "velocidad_kmh": 7.7,
+      "direccion_grados": 229
+    },
+    {
+      "lat": 39.9,
+      "lon": -3.8,
+      "velocidad_kmh": 5.6,
+      "direccion_grados": 195
+    },
+    {
+      "lat": 39.9,
+      "lon": -3.55,
+      "velocidad_kmh": 11.5,
+      "direccion_grados": 212
+    },
+    {
+      "lat": 39.9,
+      "lon": -3.3,
+      "velocidad_kmh": 14.3,
+      "direccion_grados": 214
+    },
+    {
+      "lat": 39.9,
+      "lon": -3.05,
+      "velocidad_kmh": 13.1,
+      "direccion_grados": 212
+    },
+    {
       "lat": 40.15,
       "lon": -4.55,
-      "velocidad_kmh": 7.3,
-      "direccion_grados": 259
+      "velocidad_kmh": 15.8,
+      "direccion_grados": 246
     },
     {
       "lat": 40.15,
       "lon": -4.3,
-      "velocidad_kmh": 14.4,
-      "direccion_grados": 233
+      "velocidad_kmh": 18.9,
+      "direccion_grados": 228
     },
     {
       "lat": 40.15,
       "lon": -4.05,
-      "velocidad_kmh": 18.6,
-      "direccion_grados": 248
+      "velocidad_kmh": 15.9,
+      "direccion_grados": 232
     },
     {
       "lat": 40.15,
       "lon": -3.8,
-      "velocidad_kmh": 16.8,
-      "direccion_grados": 247
+      "velocidad_kmh": 12.2,
+      "direccion_grados": 223
     },
     {
       "lat": 40.15,
       "lon": -3.55,
-      "velocidad_kmh": 12.5,
-      "direccion_grados": 237
+      "velocidad_kmh": 7.2,
+      "direccion_grados": 198
     },
     {
       "lat": 40.15,
       "lon": -3.3,
-      "velocidad_kmh": 15.1,
-      "direccion_grados": 252
+      "velocidad_kmh": 7.4,
+      "direccion_grados": 209
     },
     {
       "lat": 40.15,
       "lon": -3.05,
-      "velocidad_kmh": 9.2,
-      "direccion_grados": 228
+      "velocidad_kmh": 7.3,
+      "direccion_grados": 189
     },
     {
       "lat": 40.4,
       "lon": -4.55,
-      "velocidad_kmh": 8.7,
-      "direccion_grados": 222
+      "velocidad_kmh": 14.8,
+      "direccion_grados": 223
     },
     {
       "lat": 40.4,
       "lon": -4.3,
-      "velocidad_kmh": 3.4,
-      "direccion_grados": 212
+      "velocidad_kmh": 6.3,
+      "direccion_grados": 204
     },
     {
       "lat": 40.4,
       "lon": -4.05,
-      "velocidad_kmh": 9.4,
-      "direccion_grados": 220
+      "velocidad_kmh": 15.8,
+      "direccion_grados": 223
     },
     {
       "lat": 40.4,
       "lon": -3.8,
-      "velocidad_kmh": 11.1,
-      "direccion_grados": 234
+      "velocidad_kmh": 17.9,
+      "direccion_grados": 236
     },
     {
       "lat": 40.4,
       "lon": -3.55,
-      "velocidad_kmh": 11.1,
-      "direccion_grados": 234
+      "velocidad_kmh": 14.8,
+      "direccion_grados": 225
     },
     {
       "lat": 40.4,
       "lon": -3.3,
-      "velocidad_kmh": 13.8,
+      "velocidad_kmh": 18.6,
       "direccion_grados": 221
     },
     {
       "lat": 40.4,
       "lon": -3.05,
-      "velocidad_kmh": 12.5,
-      "direccion_grados": 229
-    },
-    {
-      "lat": 40.65,
-      "lon": -4.55,
-      "velocidad_kmh": 2.3,
+      "velocidad_kmh": 18.9,
       "direccion_grados": 231
     },
     {
       "lat": 40.65,
+      "lon": -4.55,
+      "velocidad_kmh": 12.9,
+      "direccion_grados": 162
+    },
+    {
+      "lat": 40.65,
       "lon": -4.3,
-      "velocidad_kmh": 9.4,
-      "direccion_grados": 272
+      "velocidad_kmh": 12.6,
+      "direccion_grados": 207
     },
     {
       "lat": 40.65,
       "lon": -4.05,
-      "velocidad_kmh": 1.3,
-      "direccion_grados": 236
+      "velocidad_kmh": 3.5,
+      "direccion_grados": 66
     },
     {
       "lat": 40.65,
       "lon": -3.8,
-      "velocidad_kmh": 8.4,
-      "direccion_grados": 227
+      "velocidad_kmh": 10.5,
+      "direccion_grados": 232
     },
     {
       "lat": 40.65,
       "lon": -3.55,
-      "velocidad_kmh": 8.2,
-      "direccion_grados": 209
+      "velocidad_kmh": 12.1,
+      "direccion_grados": 210
     },
     {
       "lat": 40.65,
       "lon": -3.3,
-      "velocidad_kmh": 8.4,
-      "direccion_grados": 223
+      "velocidad_kmh": 18.1,
+      "direccion_grados": 221
     },
     {
       "lat": 40.65,
       "lon": -3.05,
-      "velocidad_kmh": 9.7,
-      "direccion_grados": 228
+      "velocidad_kmh": 23.0,
+      "direccion_grados": 235
     },
     {
       "lat": 40.9,
       "lon": -4.55,
-      "velocidad_kmh": 7.7,
-      "direccion_grados": 217
+      "velocidad_kmh": 9.7,
+      "direccion_grados": 182
     },
     {
       "lat": 40.9,
       "lon": -4.3,
-      "velocidad_kmh": 6.8,
-      "direccion_grados": 177
+      "velocidad_kmh": 10.4,
+      "direccion_grados": 178
     },
     {
       "lat": 40.9,
       "lon": -4.05,
-      "velocidad_kmh": 4.6,
-      "direccion_grados": 231
+      "velocidad_kmh": 10.7,
+      "direccion_grados": 166
     },
     {
       "lat": 40.9,
       "lon": -3.8,
-      "velocidad_kmh": 3.8,
-      "direccion_grados": 287
+      "velocidad_kmh": 7.5,
+      "direccion_grados": 215
     },
     {
       "lat": 40.9,
       "lon": -3.55,
-      "velocidad_kmh": 2.9,
-      "direccion_grados": 330
+      "velocidad_kmh": 3.1,
+      "direccion_grados": 126
     },
     {
       "lat": 40.9,
       "lon": -3.3,
-      "velocidad_kmh": 4.0,
+      "velocidad_kmh": 5.6,
       "direccion_grados": 207
     },
     {
       "lat": 40.9,
       "lon": -3.05,
-      "velocidad_kmh": 5.2,
-      "direccion_grados": 192
+      "velocidad_kmh": 17.4,
+      "direccion_grados": 218
     },
     {
       "lat": 41.15,
       "lon": -4.55,
-      "velocidad_kmh": 10.3,
-      "direccion_grados": 216
+      "velocidad_kmh": 11.7,
+      "direccion_grados": 191
     },
     {
       "lat": 41.15,
       "lon": -4.3,
-      "velocidad_kmh": 9.2,
-      "direccion_grados": 211
+      "velocidad_kmh": 8.4,
+      "direccion_grados": 190
     },
     {
       "lat": 41.15,
       "lon": -4.05,
-      "velocidad_kmh": 12.4,
-      "direccion_grados": 206
+      "velocidad_kmh": 7.9,
+      "direccion_grados": 196
     },
     {
       "lat": 41.15,
       "lon": -3.8,
-      "velocidad_kmh": 13.0,
-      "direccion_grados": 231
+      "velocidad_kmh": 9.4,
+      "direccion_grados": 176
     },
     {
       "lat": 41.15,
       "lon": -3.55,
-      "velocidad_kmh": 14.4,
-      "direccion_grados": 271
+      "velocidad_kmh": 11.5,
+      "direccion_grados": 224
     },
     {
       "lat": 41.15,
       "lon": -3.3,
-      "velocidad_kmh": 6.4,
-      "direccion_grados": 223
+      "velocidad_kmh": 9.4,
+      "direccion_grados": 203
     },
     {
       "lat": 41.15,
       "lon": -3.05,
-      "velocidad_kmh": 5.2,
-      "direccion_grados": 245
+      "velocidad_kmh": 10.6,
+      "direccion_grados": 215
     }
   ]
 }

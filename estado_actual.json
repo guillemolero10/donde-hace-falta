@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generado": "2026-12-19T23:25:45+01:00",
+  "generado": "2026-12-20T02:18:58+01:00",
   "modo": "tiempo_real",
   "fecha_referencia": "2026-12-19T23:00:00+01:00",
   "capas": {
     "aire": {
       "ultimo_dato": "2026-12-19T23:00:00+01:00",
       "fuente": "ckan:calidad_aire_datos_dia",
-      "estado": "ok"
+      "estado": "antiguo"
     },
     "polen": {
       "ultimo_dato": "2026-12-17",
@@ -15,7 +15,7 @@
       "estado": "ok"
     },
     "viento": {
-      "ultimo_dato": "2026-12-19T23:15:00+01:00",
+      "ultimo_dato": "2026-12-20T02:15:00+01:00",
       "fuente": "open-meteo:forecast",
       "estado": "ok"
     }
@@ -6276,7 +6276,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCA",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28006004",
@@ -6285,7 +6285,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28007004",
@@ -6294,7 +6294,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28009001",
@@ -6303,7 +6303,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28013002",
@@ -6312,7 +6312,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ARAN",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28014002",
@@ -6321,7 +6321,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28016001",
@@ -6330,7 +6330,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28045002",
@@ -6339,7 +6339,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28047002",
@@ -6348,7 +6348,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:VILL",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28049003",
@@ -6357,7 +6357,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28058004",
@@ -6366,7 +6366,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28065014",
@@ -6375,7 +6375,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28067001",
@@ -6384,7 +6384,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28074007",
@@ -6393,7 +6393,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28080003",
@@ -6402,7 +6402,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ROZA",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28092005",
@@ -6411,7 +6411,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28102001",
@@ -6420,7 +6420,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCA",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28106001",
@@ -6429,7 +6429,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28115003",
@@ -6438,7 +6438,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:FACF",
-      "polen_antiguedad_dias": 4
+      "polen_antiguedad_dias": 5
     },
     {
       "lugar": "est:28120001",
@@ -6447,7 +6447,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:VILL",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28123002",
@@ -6456,7 +6456,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28127004",
@@ -6465,7 +6465,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ROZA",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28133002",
@@ -6474,7 +6474,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:VILL",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28134002",
@@ -6483,7 +6483,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ALCO",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28148004",
@@ -6492,7 +6492,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:COSL",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28161001",
@@ -6501,7 +6501,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:GETA",
-      "polen_antiguedad_dias": 6
+      "polen_antiguedad_dias": 7
     },
     {
       "lugar": "est:28171001",
@@ -6510,7 +6510,7 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ROZA",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     },
     {
       "lugar": "est:28180001",
@@ -6519,261 +6519,261 @@
       "nivel_polen": "bajo",
       "peor_variable": "no2",
       "captador": "cap:ARAN",
-      "polen_antiguedad_dias": 2
+      "polen_antiguedad_dias": 3
     }
   ],
   "viento": [
     {
       "lat": 39.9,
       "lon": -4.55,
-      "velocidad_kmh": 19.5,
-      "direccion_grados": 254
+      "velocidad_kmh": 18.8,
+      "direccion_grados": 258
     },
     {
       "lat": 39.9,
       "lon": -4.3,
-      "velocidad_kmh": 21.2,
-      "direccion_grados": 260
+      "velocidad_kmh": 20.5,
+      "direccion_grados": 259
     },
     {
       "lat": 39.9,
       "lon": -4.05,
-      "velocidad_kmh": 22.3,
+      "velocidad_kmh": 21.5,
       "direccion_grados": 260
     },
     {
       "lat": 39.9,
       "lon": -3.8,
-      "velocidad_kmh": 19.6,
-      "direccion_grados": 264
+      "velocidad_kmh": 17.0,
+      "direccion_grados": 265
     },
     {
       "lat": 39.9,
       "lon": -3.55,
-      "velocidad_kmh": 21.3,
-      "direccion_grados": 267
+      "velocidad_kmh": 20.2,
+      "direccion_grados": 270
     },
     {
       "lat": 39.9,
       "lon": -3.3,
-      "velocidad_kmh": 21.6,
-      "direccion_grados": 266
+      "velocidad_kmh": 21.0,
+      "direccion_grados": 263
     },
     {
       "lat": 39.9,
       "lon": -3.05,
-      "velocidad_kmh": 17.3,
-      "direccion_grados": 265
+      "velocidad_kmh": 17.4,
+      "direccion_grados": 263
     },
     {
       "lat": 40.15,
       "lon": -4.55,
-      "velocidad_kmh": 10.6,
-      "direccion_grados": 252
+      "velocidad_kmh": 13.0,
+      "direccion_grados": 256
     },
     {
       "lat": 40.15,
       "lon": -4.3,
-      "velocidad_kmh": 18.7,
-      "direccion_grados": 242
+      "velocidad_kmh": 19.3,
+      "direccion_grados": 246
     },
     {
       "lat": 40.15,
       "lon": -4.05,
-      "velocidad_kmh": 19.2,
+      "velocidad_kmh": 21.9,
       "direccion_grados": 253
     },
     {
       "lat": 40.15,
       "lon": -3.8,
-      "velocidad_kmh": 18.6,
-      "direccion_grados": 248
+      "velocidad_kmh": 22.0,
+      "direccion_grados": 249
     },
     {
       "lat": 40.15,
       "lon": -3.55,
-      "velocidad_kmh": 17.1,
-      "direccion_grados": 245
+      "velocidad_kmh": 19.3,
+      "direccion_grados": 246
     },
     {
       "lat": 40.15,
       "lon": -3.3,
-      "velocidad_kmh": 21.2,
-      "direccion_grados": 260
+      "velocidad_kmh": 23.0,
+      "direccion_grados": 256
     },
     {
       "lat": 40.15,
       "lon": -3.05,
-      "velocidad_kmh": 15.1,
-      "direccion_grados": 245
+      "velocidad_kmh": 19.8,
+      "direccion_grados": 243
     },
     {
       "lat": 40.4,
       "lon": -4.55,
-      "velocidad_kmh": 18.0,
-      "direccion_grados": 268
+      "velocidad_kmh": 18.7,
+      "direccion_grados": 270
     },
     {
       "lat": 40.4,
       "lon": -4.3,
-      "velocidad_kmh": 5.9,
-      "direccion_grados": 259
+      "velocidad_kmh": 4.3,
+      "direccion_grados": 246
     },
     {
       "lat": 40.4,
       "lon": -4.05,
-      "velocidad_kmh": 10.2,
-      "direccion_grados": 219
+      "velocidad_kmh": 17.7,
+      "direccion_grados": 231
     },
     {
       "lat": 40.4,
       "lon": -3.8,
-      "velocidad_kmh": 11.2,
-      "direccion_grados": 237
+      "velocidad_kmh": 15.5,
+      "direccion_grados": 239
     },
     {
       "lat": 40.4,
       "lon": -3.55,
-      "velocidad_kmh": 11.6,
-      "direccion_grados": 234
+      "velocidad_kmh": 16.4,
+      "direccion_grados": 237
     },
     {
       "lat": 40.4,
       "lon": -3.3,
-      "velocidad_kmh": 16.9,
-      "direccion_grados": 241
+      "velocidad_kmh": 20.8,
+      "direccion_grados": 233
     },
     {
       "lat": 40.4,
       "lon": -3.05,
-      "velocidad_kmh": 17.0,
-      "direccion_grados": 257
+      "velocidad_kmh": 19.5,
+      "direccion_grados": 236
     },
     {
       "lat": 40.65,
       "lon": -4.55,
-      "velocidad_kmh": 24.8,
-      "direccion_grados": 287
+      "velocidad_kmh": 28.0,
+      "direccion_grados": 288
     },
     {
       "lat": 40.65,
       "lon": -4.3,
-      "velocidad_kmh": 26.2,
+      "velocidad_kmh": 29.9,
       "direccion_grados": 288
     },
     {
       "lat": 40.65,
       "lon": -4.05,
-      "velocidad_kmh": 20.6,
-      "direccion_grados": 286
+      "velocidad_kmh": 24.2,
+      "direccion_grados": 288
     },
     {
       "lat": 40.65,
       "lon": -3.8,
-      "velocidad_kmh": 15.8,
-      "direccion_grados": 240
+      "velocidad_kmh": 15.0,
+      "direccion_grados": 224
     },
     {
       "lat": 40.65,
       "lon": -3.55,
-      "velocidad_kmh": 12.5,
+      "velocidad_kmh": 20.5,
       "direccion_grados": 219
     },
     {
       "lat": 40.65,
       "lon": -3.3,
-      "velocidad_kmh": 12.7,
-      "direccion_grados": 227
+      "velocidad_kmh": 21.4,
+      "direccion_grados": 222
     },
     {
       "lat": 40.65,
       "lon": -3.05,
-      "velocidad_kmh": 15.3,
-      "direccion_grados": 246
+      "velocidad_kmh": 20.2,
+      "direccion_grados": 235
     },
     {
       "lat": 40.9,
       "lon": -4.55,
-      "velocidad_kmh": 19.9,
-      "direccion_grados": 264
-    },
-    {
-      "lat": 40.9,
-      "lon": -4.3,
-      "velocidad_kmh": 16.5,
+      "velocidad_kmh": 22.0,
       "direccion_grados": 260
     },
     {
       "lat": 40.9,
+      "lon": -4.3,
+      "velocidad_kmh": 19.8,
+      "direccion_grados": 258
+    },
+    {
+      "lat": 40.9,
       "lon": -4.05,
-      "velocidad_kmh": 16.6,
-      "direccion_grados": 270
+      "velocidad_kmh": 19.5,
+      "direccion_grados": 266
     },
     {
       "lat": 40.9,
       "lon": -3.8,
-      "velocidad_kmh": 28.0,
-      "direccion_grados": 298
+      "velocidad_kmh": 27.3,
+      "direccion_grados": 301
     },
     {
       "lat": 40.9,
       "lon": -3.55,
-      "velocidad_kmh": 10.8,
-      "direccion_grados": 268
+      "velocidad_kmh": 5.4,
+      "direccion_grados": 222
     },
     {
       "lat": 40.9,
       "lon": -3.3,
-      "velocidad_kmh": 9.7,
-      "direccion_grados": 231
+      "velocidad_kmh": 8.7,
+      "direccion_grados": 204
     },
     {
       "lat": 40.9,
       "lon": -3.05,
-      "velocidad_kmh": 10.4,
-      "direccion_grados": 214
+      "velocidad_kmh": 18.1,
+      "direccion_grados": 224
     },
     {
       "lat": 41.15,
       "lon": -4.55,
-      "velocidad_kmh": 19.0,
-      "direccion_grados": 245
-    },
-    {
-      "lat": 41.15,
-      "lon": -4.3,
-      "velocidad_kmh": 18.9,
+      "velocidad_kmh": 21.2,
       "direccion_grados": 249
     },
     {
       "lat": 41.15,
+      "lon": -4.3,
+      "velocidad_kmh": 19.9,
+      "direccion_grados": 248
+    },
+    {
+      "lat": 41.15,
       "lon": -4.05,
-      "velocidad_kmh": 19.7,
-      "direccion_grados": 242
+      "velocidad_kmh": 21.9,
+      "direccion_grados": 243
     },
     {
       "lat": 41.15,
       "lon": -3.8,
-      "velocidad_kmh": 23.9,
-      "direccion_grados": 254
+      "velocidad_kmh": 27.2,
+      "direccion_grados": 252
     },
     {
       "lat": 41.15,
       "lon": -3.55,
-      "velocidad_kmh": 29.9,
-      "direccion_grados": 283
+      "velocidad_kmh": 27.3,
+      "direccion_grados": 279
     },
     {
       "lat": 41.15,
       "lon": -3.3,
-      "velocidad_kmh": 18.4,
-      "direccion_grados": 276
+      "velocidad_kmh": 21.2,
+      "direccion_grados": 271
     },
     {
       "lat": 41.15,
       "lon": -3.05,
-      "velocidad_kmh": 16.3,
-      "direccion_grados": 264
+      "velocidad_kmh": 20.5,
+      "direccion_grados": 255
     }
   ]
 }
